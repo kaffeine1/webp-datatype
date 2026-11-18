@@ -423,6 +423,86 @@ day before ("datatype: WebP"):
 Not tried: Easy2Install itself starting this script, AmigaOS 3.5, 3.9
 and 3.1.4, and a real machine with AmigaOS 3 or 4.
 
+## The Installer after 45.2
+
+After 45.2 the archives got icons, and the Install icon starts the
+system's Installer with `Install.script`. `Install` stays a Shell
+script, because Easy2Install starts it with `Execute`: it starts the
+Installer where there is one, and does the copy itself where there is
+none. These runs were made on 18 November 2026 in emulators, with
+archives built by `scripts/package-release.sh` from the 45.2 binaries
+of the release.
+
+On AmigaOS 3.2.3 (68020, the Installer 47.19 in `SYS:System`):
+
+- the drawer, Install, ReadMe and Extras show their icons in a Workbench
+  window;
+- double-clicking Install over the 45.1 library of the release: the
+  Installer opens, and in Novice mode it installs 45.2 without a
+  question and its last page says where the two files went;
+- `Execute Install` from a Shell, with 45.2 installed: the library is
+  left as it is (same version), the descriptor is copied again, and the
+  last page is the same;
+- with a copy of this library made to say 46.2 installed: "A newer
+  webp.datatype is installed already", and nothing is changed;
+- with the system's png.datatype 47.5 under this name: in Novice mode it
+  is left as it is and the last page says how to be asked; in
+  Intermediate mode the Installer asks, and "Yes" replaces it, although
+  its version number is higher;
+- over a 45.1 library protected from writing and from deleting: 45.2 is
+  installed;
+- started from `SYS:` with its files in `RAM:webp.datatype`, as
+  Easy2Install does, over 45.1: 45.2 is installed;
+- started from another directory: it says to run it from its own drawer;
+- with the Installer renamed for the test: from a Shell, and from the
+  icon, `Install` copies the two files itself; from the icon the console
+  of IconX shows what happened and stays until it is closed;
+- no log file is left anywhere;
+- `dtprobe` afterwards: the seven checksums of the "true colour" column.
+
+On MorphOS 3.21 (the Installer 1.41 in `C:`), which had no WEBP
+datatype:
+
+- in Ambient the icons show, and double-clicking Install opens the
+  Installer; in Novice mode it installs 45.2;
+- `Execute RAM:webp.datatype/Install` from `SYS:`: the Installer opens
+  and finishes;
+- with the system's png.datatype 50.9 under this name: Novice leaves it
+  as it is; in the second mode (called Beginner there) the Installer
+  asks, and "Yes" replaces it;
+- `dtprobe` afterwards: the seven checksums of the "true colour" column;
+- the two files were deleted again at the end.
+
+On AmigaOS 4.1 Final Edition Update 3 (the Installer in
+`SYS:Utilities`):
+
+- `WBRun` on the Install icon, which does what a double-click does,
+  over the 45.1 library of the release: the Installer opens and installs
+  45.2 without a question;
+- with the system's png.datatype 53.10 under this name, from a Shell:
+  Novice leaves it as it is; Intermediate asks, and "Yes" replaces it;
+- `dtprobe` afterwards: the seven checksums of the "true colour" column;
+- the icons show in a Workbench window;
+- the two files were deleted again at the end.
+
+What these runs added:
+
+- The Installer is somewhere else on each system: `C:` on MorphOS,
+  `SYS:System` on AmigaOS 3.2, `SYS:Utilities` on AmigaOS 4.
+- In Novice mode the Installer of all three takes the default answer of
+  every question without showing it. The default is always to leave
+  the system as it is, and the last page says how to be asked.
+- The Installer of MorphOS writes a log to the root of `SYS:` (named
+  after APPNAME) whatever `LOGFILE` says, so `Install` passes `NOLOG`;
+  with it nothing is left in `SYS:` or `T:` on any of the three.
+- The Installer of AmigaOS 3.2 prints its version when it starts. From
+  the icon that alone opened the console of IconX and left it on the
+  screen, so its output goes to `NIL:`.
+
+Not tried: Easy2Install itself starting the new `Install`; Kickstart 3.1
+with Workbench 3.1, 3.5, 3.9 and 3.1.4, with or without an Installer
+added; a real machine.
+
 ## Not checked
 
 - The test pictures looked at by a person on the screen of a real
