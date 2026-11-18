@@ -1,0 +1,225 @@
+; webp.datatype - installation script for the Installer.
+; Copyright (c) 2026 Michele Dipace <michele.dipace@kaffeine.net>
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; Double-click the Install icon: it starts the Installer with this
+; script. From a Shell, Execute Install does the same. Started by hand,
+; the Installer wants this drawer as the current directory:
+;
+;     CD <this drawer>
+;     Installer SCRIPT Install.script APPNAME webp.datatype
+;
+; It puts two files into the system and asks a question only when it
+; is about to replace a WEBP datatype that is not this one.
+
+(set #version "@VERSION@")
+(set #system "@SYSTEM@")
+(set #lane "@LANE@")
+
+(set #lib-src "Classes/DataTypes/webp.datatype")
+(set #dtd-src "Devs/DataTypes/WebP")
+(set #lib-dir "SYS:Classes/DataTypes")
+(set #dtd-dir "DEVS:DataTypes")
+(set #lib-path "SYS:Classes/DataTypes/webp.datatype")
+(set #dtd-path "DEVS:DataTypes/WebP")
+
+; Nothing goes into @default-dest, but the Installer makes it the drawer
+; the script was started from and may name it in a closing text of its
+; own: unpacked into RAM:, the datatype would "be in RAM:". (quiet) on
+; the exit below keeps that text away; this is for an Installer that
+; shows it all the same.
+(set @default-dest "SYS:")
+
+; Short lines, and no more than six: the first window of the Installer
+; has room for six above the box that chooses the user level on a
+; 640x256 Workbench, and a longer line goes on to the next.
+(set #welcome
+  (cat "webp.datatype " #version "\n"
+       "for " #system "\n"
+       "Every program that opens pictures through\n"
+       "datatypes opens WEBP files too.\n"
+       "By Michele Dipace, GPL 3 or later.\n"
+       "Decoding by libwebp 1.6.0."))
+
+; A novice is asked nothing: each question takes its default answer,
+; which here is always to leave the system as it is. So the closing
+; text says how to be asked. The second mode is Intermediate User on
+; AmigaOS and Beginner on MorphOS.
+(set #novice-hint
+  (cat "To be asked whether to install it anyway, start Install again "
+       "and choose the second installation mode, not Novice."))
+
+(complete 0)
+(welcome #welcome)
+
+(if (not (exists #lib-src))
+    (abort (cat "Classes/DataTypes/webp.datatype is not in the drawer "
+                "the Installer was started from.\n\n"
+                "Double-click the Install icon in the drawer that came "
+                "out of the archive, or CD to that drawer before "
+                "starting the Installer.")))
+
+; --- the right archive for this system? ------------------------------
+; MorphOS is the one with MOSSYS:. Of the two AmigaOS, the classic one
+; has an exec below version 50 (3.1 is 40, 3.2 is 47, AmigaOS 4 starts
+; at 50). (noreq): a volume that is not there must not put up a
+; requester asking for it.
+(if (exists "MOSSYS:" (noreq))
+    (set #here "morphos")
+    (if (< (/ (getversion "exec.library" (resident)) 65536) 50)
+        (set #here "os3")
+        (set #here "os4")))
+(if (not (= #here #lane))
+    (if (not (askbool
+               (prompt (cat "This archive is for " #system ", and this "
+                            "computer does not look like it.\n\n"
+                            "A datatype made for another system does not "
+                            "open. Install it anyway?"))
+               (help (cat "There is one archive for each system: "
+                          "webpdt.m68k-amigaos.lha for AmigaOS 3, "
+                          "webpdt.ppc-amigaos.lha for AmigaOS 4 and "
+                          "webpdt.ppc-morphos.lha for MorphOS. Say yes "
+                          "only if you are installing onto the disk of "
+                          "another computer.\n\n"))
+               (default 0)))
+        (exit (cat "This archive is for " #system ", and this computer "
+                   "does not look like it, so nothing was installed.\n\n"
+                   (if (= @user-level 0) #novice-hint ""))
+              (quiet))))
+
+; --- what is installed now? ------------------------------------------
+; This datatype has its author in its version string from 45.2 on. 45.1
+; had only its name and date, so it is known by that whole string.
+; Anything else under the same name is another datatype: WarpWebP and
+; WebPDatatype use it too. Search answers 0 when it finds the text.
+(set #installed 0)
+(if (exists #lib-path)
+    (if (= (run (cat "C:Search >NIL: " #lib-path " \"Michele Dipace\" QUIET")
+                (safe))
+           0)
+        (set #installed 1)
+        (if (= (run (cat "C:Search >NIL: " #lib-path
+                         " \"webp.datatype 45.1 (12.11.2026)\" QUIET")
+                    (safe))
+               0)
+            (set #installed 1)
+            (set #installed 2))))
+
+(set #new-version (getversion #lib-src))
+(set #old-version 0)
+(if (> #installed 0)
+    (set #old-version (getversion #lib-path)))
+
+; Said in words, for the questions below. A procedure with arguments
+; would be shorter, but not every Installer has them.
+(set #old-text "of unknown version")
+(if (> #old-version 0)
+    (set #old-text
+      (cat "version " (/ #old-version 65536) "."
+           (- #old-version (* (/ #old-version 65536) 65536)))))
+
+; A newer one of ours stays, and so does its descriptor. When the
+; Installer cannot read either version (#new-version 0), it is
+; replaced as before.
+(if (= #installed 1)
+    (if (> #new-version 0)
+        (if (> #old-version #new-version)
+            (exit (cat "A newer webp.datatype is installed already ("
+                       #old-text ").\n\n"
+                       "Nothing was changed.")
+                  (quiet)))))
+
+(if (= #installed 2)
+    (if (not (askbool
+               (prompt (cat "Another WEBP datatype is installed, "
+                            #old-text ".\n\n"
+                            "Replace it with webp.datatype " #version "?"))
+               (help (cat "It uses the same two file names, "
+                          "SYS:Classes/DataTypes/webp.datatype and "
+                          "DEVS:DataTypes/WebP, so only one WEBP datatype "
+                          "can be installed at a time. If the one you have "
+                          "does what you need, keep it.\n\n"))
+               (default 0)))
+        (exit (cat "Another WEBP datatype is installed, " #old-text
+                   ", and it was left as it is.\n\n"
+                   (if (= @user-level 0) #novice-hint ""))
+              (quiet))))
+
+(complete 20)
+
+; --- the library ------------------------------------------------------
+(if (not (exists #lib-dir))
+    (makedir #lib-dir))
+
+; A file that cannot be written or deleted would stop the copy halfway.
+(if (exists #lib-path)
+    (protect #lib-path "+rwed"))
+
+; (copylib) compares versions and keeps a newer library: right for an
+; older one of ours, wrong for another datatype the user has just
+; chosen to replace, which may have a higher number. That one goes
+; first. An equal version is left as it is.
+(if (= #installed 2)
+    (delete #lib-path (optional "force")))
+
+(copylib
+  (prompt "Installing webp.datatype into SYS:Classes/DataTypes ...")
+  (help (cat "webp.datatype is the library that reads WEBP files. "
+             "Programs never open it themselves: datatypes.library "
+             "does, when one of them asks for a picture.\n\n"))
+  (source #lib-src)
+  (dest #lib-dir)
+  (confirm))
+
+(complete 60)
+
+; --- the descriptor ---------------------------------------------------
+(if (not (exists #dtd-dir))
+    (makedir #dtd-dir))
+(if (exists #dtd-path)
+    (protect #dtd-path "+rwed"))
+
+(copyfiles
+  (prompt "Installing the descriptor into DEVS:DataTypes ...")
+  (help (cat "The descriptor, WebP, tells datatypes.library how to know "
+             "a WEBP file: by its first twelve bytes, so a file without "
+             "the .webp extension is known too.\n\n"))
+  (source #dtd-src)
+  (dest #dtd-dir)
+  (confirm))
+
+(complete 80)
+
+; --- did it arrive? ---------------------------------------------------
+; Looked at, not taken on trust: the Copy of MorphOS answers 0 also
+; when it could not write. In pretend mode nothing was copied.
+(if (= @pretend 0)
+    (
+      (if (not (= (run (cat "C:Search >NIL: " #lib-path
+                            " \"webp.datatype " #version " (\" QUIET")
+                       (safe))
+                  0))
+          (abort (cat "webp.datatype " #version " is not in "
+                      "SYS:Classes/DataTypes after the copy.\n\n"
+                      "Is the disk protected from writing, or full?")))
+      (if (not (exists #dtd-path))
+          (abort (cat "The descriptor is not in DEVS:DataTypes after "
+                      "the copy.\n\n"
+                      "Is the disk protected from writing, or full?")))
+      (if (exists "C:AddDataTypes")
+          (run "C:AddDataTypes REFRESH"))
+    ))
+
+(complete 100)
+
+; (quiet): this text says where everything went. The Installer's own
+; would add that webp.datatype is in the drawer it was started from.
+(exit (cat "webp.datatype " #version " is installed.\n\n"
+           "Where it went:\n"
+           "    SYS:Classes/DataTypes/webp.datatype\n"
+           "    DEVS:DataTypes/WebP\n\n"
+           "Programs that open pictures through datatypes open WEBP "
+           "files now. If one does not yet, restart the computer.\n\n"
+           "The drawer this came from is not needed any more. Its "
+           "Extras drawer has a test tool and sample pictures.")
+      (quiet))

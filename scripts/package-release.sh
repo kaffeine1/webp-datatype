@@ -11,9 +11,12 @@
 #   dist/webpdt.ppc-morphos.lha    dist/webpdt.ppc-morphos.readme
 #   dist/webpdt.ppc-amigaos.lha    dist/webpdt.ppc-amigaos.readme
 #
-# Every archive holds one drawer, webpdt, with the library and the
-# descriptor where they go under SYS: and DEVS:, the Install script, the
-# ReadMe, the licences, and dtprobe with the test pictures in Extras.
+# Every archive holds one drawer, webpdt, and its icon. In the drawer: the
+# library and the descriptor where they go under SYS: and DEVS:, Install
+# (a Shell script that starts the Installer with Install.script, or does
+# the copy itself where there is no Installer), the ReadMe, the licences,
+# and dtprobe with the test pictures in Extras. scripts/make-icons.py
+# draws the icons.
 #
 # It publishes nothing. It needs an LhA that can create archives (LHA=, or
 # lha on the path; Lhasa only extracts) and a clean work tree, so that the
@@ -66,7 +69,8 @@ os4|ppc-amigaos|ELF 32-bit MSB|AmigaOS 4.1|ppc-amigaos >= 4.1.0|AmigaOS 4.1'
 
 fill() {
 	sed -e "s/@VERSION@/$full/g" -e "s/@DATE@/$date/g" \
-		-e "s/@COMMIT@/$commit/g" -e "s/@SYSTEM@/$system/g" "$1"
+		-e "s/@COMMIT@/$commit/g" -e "s/@SYSTEM@/$system/g" \
+		-e "s/@LANE@/$lane/g" "$1"
 }
 
 echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; do
@@ -109,14 +113,21 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 	cp third_party/libwebp/PATENTS "$drawer/PATENTS.libwebp"
 	fill packaging/ReadMe > "$drawer/ReadMe"
 	fill packaging/Install > "$drawer/Install"
-	chmod 644 "$drawer/ReadMe" "$drawer/Install" "$drawer"/COPYING* \
-		"$drawer/PATENTS.libwebp" "$drawer/Devs/DataTypes/WebP" \
-		"$drawer/Extras/pictures"/*
+	fill packaging/Install.script > "$drawer/Install.script"
+	python3 scripts/make-icons.py "$stage" "$name"
+	chmod 644 "$drawer/ReadMe" "$drawer/Install" "$drawer/Install.script" \
+		"$drawer"/COPYING* "$drawer/PATENTS.libwebp" \
+		"$drawer/Devs/DataTypes/WebP" "$drawer/Extras/pictures"/* \
+		"$stage/$name.info" "$drawer"/*.info "$drawer/Extras"/*.info
 	chmod 755 "$drawer/Classes/DataTypes/webp.datatype" "$drawer/Extras/dtprobe"
+	if grep -q '@[A-Z]*@' "$drawer/Install" "$drawer/Install.script" "$drawer/ReadMe"; then
+		echo "$lane: a placeholder was left unfilled" >&2
+		exit 1
+	fi
 
 	archive="$out/$name.$arch.lha"
 	rm -f "$archive"
-	(cd "$stage" && "$lha" aq "$archive" "$name")
+	(cd "$stage" && "$lha" aq "$archive" "$name" "$name.info")
 	"$lha" tq "$archive" > /dev/null
 
 	{

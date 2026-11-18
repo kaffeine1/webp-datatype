@@ -1,14 +1,18 @@
 ; Copyright (c) 2026 Michele Dipace <michele.dipace@kaffeine.net>
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ;
-; Copies webp.datatype and its descriptor into the system.
-; Run it from its own drawer:
+; Installs webp.datatype. Double-click the Install icon, or from a Shell:
 ;
 ;     CD <this drawer>
 ;     Execute Install
 ;
-; It asks a question only when it is about to replace a WEBP datatype
-; that is not this one, so that a program can run it with nobody there.
+; Where the system has the Installer (AmigaOS 3.2, AmigaOS 4 and
+; MorphOS have one; on 3.1 and 3.9 one may have come with another
+; program) this starts it with Install.script, which does the work.
+; Without one, this script copies the two files itself, and asks a
+; question only when it is about to replace a WEBP datatype that is not
+; this one. Easy2Install on MorphOS starts this file with Execute, so it
+; stays a Shell script.
 
 FailAt 21
 
@@ -29,6 +33,29 @@ If NOT EXISTS Classes/DataTypes/webp.datatype
   Echo "Classes/DataTypes/webp.datatype is not in this drawer."
   Quit 20
 EndIf
+
+; The Installer, where there is one: in C: on MorphOS, in SYS:System on
+; AmigaOS 3.2, in SYS:Utilities on AmigaOS 4 and often where one came
+; with another program. NOLOG: no log file, which the Installer of MorphOS
+; writes to the root of SYS: whatever LOGFILE says. Its output goes to
+; NIL:: the Installer of AmigaOS 3.2 prints its version, and that alone
+; opens the console of IconX and leaves it on the screen.
+If EXISTS Install.script
+  If EXISTS C:Installer
+    C:Installer >NIL: SCRIPT Install.script APPNAME webp.datatype NOLOG
+    Quit
+  EndIf
+  If EXISTS SYS:System/Installer
+    SYS:System/Installer >NIL: SCRIPT Install.script APPNAME webp.datatype NOLOG
+    Quit
+  EndIf
+  If EXISTS SYS:Utilities/Installer
+    SYS:Utilities/Installer >NIL: SCRIPT Install.script APPNAME webp.datatype NOLOG
+    Quit
+  EndIf
+EndIf
+
+; No Installer: the copy is done here.
 
 ; This datatype has its author in its version string from 45.2 on.
 ; 45.1 had only its name and date, and Version prints a date the way
