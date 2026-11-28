@@ -102,12 +102,12 @@ MEMORY AND SPEED
 
 STATUS
 
-  This is the second release. Its decoder is the one of 45.1, which was
+  This is the third release. Its decoder is the one of 45.1, which was
   run in emulators on every system it is made for and, with dtprobe, on
-  three real machines. The Install script is new: it was run in emulators
-  on every system it is made for and on a real Power Mac G5 with MorphOS
-  3.20. What was tried and what was not is in docs/CHECKS.md, in the
-  source.
+  three real machines. What is new is the installation: the drawer has
+  icons, and the Install icon starts the system's Installer. It was run
+  in emulators on AmigaOS 3.2.3, AmigaOS 4.1 and MorphOS 3.21. What was
+  tried and what was not is in docs/CHECKS.md, in the source.
 
 
 OTHER WEBP DATATYPES
@@ -146,7 +146,11 @@ SOURCE AND LICENCE
 
 HISTORY
 
-  45.2 (@DATE@)   Install can be run by a program, with nobody there:
+  45.3 (@DATE@)   Icons, and the Install icon starts the Installer;
+                      Install from a Shell does the same, and copies
+                      the two files itself where there is no Installer.
+                      The decoder is the same.
+  45.2 (14.11.2026)   Install can be run by a program, with nobody there:
                       it finds its files when Easy2Install starts it,
                       and asks only before it replaces another WEBP
                       datatype. The decoder is the same.
