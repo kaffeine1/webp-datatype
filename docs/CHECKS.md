@@ -528,6 +528,19 @@ emulators, each with the Installer started as a user would:
 The library and the descriptor were deleted again on the two virtual
 machines, and the WinUAE disk has the 45.1 of the release again.
 
+On the same day the two MorphOS archives went to the RAM disk of the
+real Power Mac G5 with MorphOS 3.20 of above, where Easy2Install had put
+45.2, and passed `lha t` there. A person at the machine unpacked the one
+with the drawer named `webp.datatype` and double-clicked its Install
+icon: the Installer opened and installed 45.3. Then, from a distance,
+the archive was unpacked to `RAM:` again and started the way
+Easy2Install starts it, `C:Execute RAM:webp.datatype/Install` from
+`SYS:` in a small console window, and the Installer was clicked through
+from a distance: it opened, in Italian, and finished (45.3 over 45.3:
+the library left as it was). `Version` reads 45.3 (28-Nov-2026) and
+"Michele Dipace", and no log of this installation is in `SYS:`, where
+the Installer of MorphOS keeps the logs of other packages.
+
 ## Not checked
 
 - The test pictures looked at by a person on the screen of a real
