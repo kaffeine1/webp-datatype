@@ -503,6 +503,31 @@ Not tried: Easy2Install itself starting the new `Install`; Kickstart 3.1
 with Workbench 3.1, 3.5, 3.9 and 3.1.4, with or without an Installer
 added; a real machine.
 
+## 45.3
+
+45.3 changes only the version: the three libraries differ from those of
+45.2 in their two version strings and in the revision number, byte for
+byte, and in nothing else (compared on 28 November 2026). So the decoder
+is the one checked above. Its release archives were run the same day in
+emulators, each with the Installer started as a user would:
+
+- AmigaOS 3.2.3: `Execute Install` from a Shell over the 45.1 library of
+  the release, and again over the 45.2 library of the release: 45.3 is
+  installed each time without a question; `dtprobe` gives the seven
+  checksums of the "true colour" column.
+- MorphOS 3.21: the archive with the drawer named `webp.datatype`,
+  unpacked to `RAM:` and started from `SYS:` as
+  `Execute RAM:webp.datatype/Install`, over the 45.2 library of the
+  release: 45.3 is installed, no log is left in `SYS:`, and `dtprobe`
+  gives the seven "true colour" checksums.
+- AmigaOS 4.1 Final Edition Update 3, with the system in Italian: `WBRun`
+  on the Install icon over the 45.2 library of the release: the
+  Installer speaks Italian, 45.3 is installed, and `dtprobe` gives the
+  seven "true colour" checksums.
+
+The library and the descriptor were deleted again on the two virtual
+machines, and the WinUAE disk has the 45.1 of the release again.
+
 ## Not checked
 
 - The test pictures looked at by a person on the screen of a real
