@@ -22,6 +22,8 @@
 (set #dtd-dir "DEVS:DataTypes")
 (set #lib-path "SYS:Classes/DataTypes/webp.datatype")
 (set #dtd-path "DEVS:DataTypes/WebP")
+(set #icon-src "Devs/DataTypes/WebP.info")
+(set #icon-path "DEVS:DataTypes/WebP.info")
 
 ; Nothing goes into @default-dest, but the Installer makes it the drawer
 ; the script was started from and may name it in a closing text of its
@@ -188,6 +190,15 @@
   (dest #dtd-dir)
   (confirm))
 
+; Its icon, as every descriptor in DEVS:DataTypes has one, copied as a
+; plain file: an icon handed to icon.library may be written back in a
+; format of its own.
+(if (exists #icon-path)
+    (protect #icon-path "+rwed"))
+(copyfiles
+  (source #icon-src)
+  (dest #dtd-dir))
+
 (complete 80)
 
 ; --- did it arrive? ---------------------------------------------------
@@ -217,7 +228,7 @@
 (exit (cat "webp.datatype " #version " is installed.\n\n"
            "Where it went:\n"
            "    SYS:Classes/DataTypes/webp.datatype\n"
-           "    DEVS:DataTypes/WebP\n\n"
+           "    DEVS:DataTypes/WebP, with its icon\n\n"
            "Programs that open pictures through datatypes open WEBP "
            "files now. If one does not yet, restart the computer.\n\n"
            "The drawer this came from is not needed any more. Its "

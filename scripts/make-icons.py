@@ -9,11 +9,18 @@
 <directory>/<drawer name>/Install.info  runs Install through IconX
 <directory>/<drawer name>/ReadMe.info   opens ReadMe in MultiView
 <directory>/<drawer name>/Extras.info   the drawer with dtprobe
+<directory>/<drawer name>/Devs/DataTypes/WebP.info
+                                        the descriptor's own icon
 and in Extras the drawer of sample pictures, a MultiView icon for each.
 
 Classic icons, two bitplanes in the four Workbench colours (0 grey,
 1 black, 2 white, 3 blue), drawn here: every Workbench from 2.0 on
 shows them, and AmigaOS 4 and MorphOS too.
+
+Every descriptor in DEVS:DataTypes has an icon of its own: a project
+icon whose default tool is C:AddDataTypes, which adds the type when the
+icon is double-clicked (so on the AmigaOS 4.1 CD and on Workbench 3.1).
+WebP.info is that icon, and goes to DEVS:DataTypes with the descriptor.
 
 Install is a Shell script, because Easy2Install on MorphOS starts it
 with Execute: its icon is a project icon whose default tool is IconX,
@@ -233,6 +240,8 @@ def main():
         os.path.join(inside, "Extras.info"):
             icon(drawer_art(), WBDRAWER, "", [], 0, pos=(176, 10),
                  window=(80, 60, 300, 110)),
+        os.path.join(inside, "Devs", "DataTypes", "WebP.info"):
+            icon(picture_art(), WBPROJECT, "C:AddDataTypes", [], 8192),
     }
     # In Extras, the drawer of sample pictures; each picture opens in
     # MultiView once the datatype is installed. dtprobe is a Shell

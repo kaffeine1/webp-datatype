@@ -91,6 +91,7 @@ EndIf
 
 Copy Classes/DataTypes/webp.datatype SYS:Classes/DataTypes/webp.datatype
 Copy Devs/DataTypes/WebP DEVS:DataTypes/WebP
+Copy Devs/DataTypes/WebP.info DEVS:DataTypes/WebP.info
 
 ; The Copy of MorphOS answers 0 also when it could not write, so what
 ; is in the system now is looked at, not what Copy answered.

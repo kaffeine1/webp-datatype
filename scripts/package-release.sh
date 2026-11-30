@@ -118,7 +118,8 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 	chmod 644 "$drawer/ReadMe" "$drawer/Install" "$drawer/Install.script" \
 		"$drawer"/COPYING* "$drawer/PATENTS.libwebp" \
 		"$drawer/Devs/DataTypes/WebP" "$drawer/Extras/pictures"/* \
-		"$stage/$name.info" "$drawer"/*.info "$drawer/Extras"/*.info
+		"$stage/$name.info" "$drawer"/*.info "$drawer/Extras"/*.info \
+		"$drawer/Devs/DataTypes/WebP.info"
 	chmod 755 "$drawer/Classes/DataTypes/webp.datatype" "$drawer/Extras/dtprobe"
 	if grep -q '@[A-Z]*@' "$drawer/Install" "$drawer/Install.script" "$drawer/ReadMe"; then
 		echo "$lane: a placeholder was left unfilled" >&2
