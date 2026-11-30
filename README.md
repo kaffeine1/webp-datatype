@@ -25,8 +25,8 @@ with no changes. The datatype around it is new code.
 
 This is the fourth version, 45.4. Its decoder is the one of 45.1. 45.3
 brought the installation with icons, where the Install icon starts the
-system's Installer; 45.4 adds the descriptor's own icon in
-`DEVS:DataTypes`, as every descriptor of the system has. The decoder has
+system's Installer; 45.4 adds, on AmigaOS, the descriptor's own icon in
+`DEVS:DataTypes`, as every descriptor of the system has there. The decoder has
 been run in emulators on every system in the table below and, with a test
 program, on three real machines. The installation has been run in
 emulators on AmigaOS 3.2.3, AmigaOS 4.1 and MorphOS 3.21, and on a real
@@ -67,8 +67,10 @@ Two files, on every system:
 2. `WebP` (the descriptor, from `build/descriptor/`) goes to
    `DEVS:DataTypes/`.
 
-The release archives also put the descriptor's icon, `WebP.info`, next
-to it in `DEVS:DataTypes/`, as the system's own descriptors have one.
+On AmigaOS the release archives also put the descriptor's icon,
+`WebP.info`, next to it in `DEVS:DataTypes/`, as the system's own
+descriptors have one. MorphOS's descriptors have no icons, and its archive
+has none.
 
 Then restart, or tell the system about the new descriptor right away:
 

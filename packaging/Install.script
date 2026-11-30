@@ -190,14 +190,20 @@
   (dest #dtd-dir)
   (confirm))
 
-; Its icon, as every descriptor in DEVS:DataTypes has one, copied as a
-; plain file: an icon handed to icon.library may be written back in a
-; format of its own.
-(if (exists #icon-path)
-    (protect #icon-path "+rwed"))
-(copyfiles
-  (source #icon-src)
-  (dest #dtd-dir))
+; Its icon, as every descriptor in DEVS:DataTypes has one on AmigaOS,
+; copied as a plain file: an icon handed to icon.library may be written
+; back in a format of its own. The descriptors of MorphOS have no icons,
+; and its archive carries none.
+(set #icon-text "")
+(if (exists #icon-src)
+    (
+      (if (exists #icon-path)
+          (protect #icon-path "+rwed"))
+      (copyfiles
+        (source #icon-src)
+        (dest #dtd-dir))
+      (set #icon-text ", with its icon")
+    ))
 
 (complete 80)
 
@@ -228,7 +234,7 @@
 (exit (cat "webp.datatype " #version " is installed.\n\n"
            "Where it went:\n"
            "    SYS:Classes/DataTypes/webp.datatype\n"
-           "    DEVS:DataTypes/WebP, with its icon\n\n"
+           "    DEVS:DataTypes/WebP" #icon-text "\n\n"
            "Programs that open pictures through datatypes open WEBP "
            "files now. If one does not yet, restart the computer.\n\n"
            "The drawer this came from is not needed any more. Its "

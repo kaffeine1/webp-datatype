@@ -115,11 +115,15 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 	fill packaging/Install > "$drawer/Install"
 	fill packaging/Install.script > "$drawer/Install.script"
 	python3 scripts/make-icons.py "$stage" "$name"
+	# The descriptors of MorphOS have no icons: neither does ours there.
+	if [ "$lane" = morphos ]; then
+		rm -f "$drawer/Devs/DataTypes/WebP.info"
+	fi
 	chmod 644 "$drawer/ReadMe" "$drawer/Install" "$drawer/Install.script" \
 		"$drawer"/COPYING* "$drawer/PATENTS.libwebp" \
 		"$drawer/Devs/DataTypes/WebP" "$drawer/Extras/pictures"/* \
 		"$stage/$name.info" "$drawer"/*.info "$drawer/Extras"/*.info \
-		"$drawer/Devs/DataTypes/WebP.info"
+		"$drawer"/Devs/DataTypes/*
 	chmod 755 "$drawer/Classes/DataTypes/webp.datatype" "$drawer/Extras/dtprobe"
 	if grep -q '@[A-Z]*@' "$drawer/Install" "$drawer/Install.script" "$drawer/ReadMe"; then
 		echo "$lane: a placeholder was left unfilled" >&2

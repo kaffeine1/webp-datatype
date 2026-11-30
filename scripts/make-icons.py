@@ -21,6 +21,8 @@ Every descriptor in DEVS:DataTypes has an icon of its own: a project
 icon whose default tool is C:AddDataTypes, which adds the type when the
 icon is double-clicked (so on the AmigaOS 4.1 CD and on Workbench 3.1).
 WebP.info is that icon, and goes to DEVS:DataTypes with the descriptor.
+The descriptors of MorphOS have none, so scripts/package-release.sh
+leaves it out of the MorphOS archive.
 
 Install is a Shell script, because Easy2Install on MorphOS starts it
 with Execute: its icon is a project icon whose default tool is IconX,
