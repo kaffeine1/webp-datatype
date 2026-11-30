@@ -23,13 +23,15 @@ with no changes. The datatype around it is new code.
 
 ## Status
 
-This is the third version, 45.3. Its decoder is the one of 45.1; what is
-new is the installation: the archives have icons, and the Install icon
-starts the system's Installer. The decoder has been run in emulators on
-every system in the table below and, with a test program, on three real
-machines. The new installation has been run in emulators on AmigaOS
-3.2.3, AmigaOS 4.1 and MorphOS 3.21. `docs/CHECKS.md` says what was
-tried, on what, and what was not.
+This is the fourth version, 45.4. Its decoder is the one of 45.1. 45.3
+brought the installation with icons, where the Install icon starts the
+system's Installer; 45.4 adds the descriptor's own icon in
+`DEVS:DataTypes`, as every descriptor of the system has. The decoder has
+been run in emulators on every system in the table below and, with a test
+program, on three real machines. The installation has been run in
+emulators on AmigaOS 3.2.3, AmigaOS 4.1 and MorphOS 3.21, and on a real
+Power Mac G5 with MorphOS 3.20. `docs/CHECKS.md` says what was tried, on
+what, and what was not.
 The [releases page](https://github.com/kaffeine1/webp-datatype/releases)
 has it as one LhA archive for each system: double-click the Install icon
 in its drawer.
@@ -65,11 +67,14 @@ Two files, on every system:
 2. `WebP` (the descriptor, from `build/descriptor/`) goes to
    `DEVS:DataTypes/`.
 
+The release archives also put the descriptor's icon, `WebP.info`, next
+to it in `DEVS:DataTypes/`, as the system's own descriptors have one.
+
 Then restart, or tell the system about the new descriptor right away:
 
     AddDataTypes REFRESH
 
-To remove it, delete the two files and restart.
+To remove it, delete the two files (and `WebP.info`) and restart.
 
 If another WEBP datatype is installed already, take it out first: two
 descriptors for the same format leave the choice between them to the

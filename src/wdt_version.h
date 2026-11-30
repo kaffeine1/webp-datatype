@@ -7,8 +7,8 @@
 
 /* The Makefile reads these three lines for the descriptor's version too. */
 #define WDT_VERSION 45
-#define WDT_REVISION 3
-#define WDT_DATE "28.11.2026"
+#define WDT_REVISION 4
+#define WDT_DATE "30.11.2026"
 
 #define WDT_STR2(x) #x
 #define WDT_STR(x) WDT_STR2(x)

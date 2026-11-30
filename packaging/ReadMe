@@ -26,14 +26,15 @@ WebM project, unchanged.
 INSTALLING
 
   Double-click the Install icon. It starts the Installer, which copies
-  two files into the system:
+  two files into the system, and the descriptor's icon with it:
 
       Classes/DataTypes/webp.datatype   to   SYS:Classes/DataTypes/
       Devs/DataTypes/WebP               to   DEVS:DataTypes/
+      Devs/DataTypes/WebP.info          to   DEVS:DataTypes/
 
   From a Shell, change to this drawer and type Execute Install: it does
-  the same. Where the system has no Installer, Install copies the two
-  files itself.
+  the same. Where the system has no Installer, Install copies the files
+  itself.
 
   You can also copy them by hand, and then restart, or tell the system
   about the new descriptor:
@@ -51,8 +52,8 @@ INSTALLING
 
 REMOVING
 
-  Delete SYS:Classes/DataTypes/webp.datatype and DEVS:DataTypes/WebP,
-  then restart.
+  Delete SYS:Classes/DataTypes/webp.datatype, DEVS:DataTypes/WebP and
+  DEVS:DataTypes/WebP.info, then restart.
 
 
 WHAT EACH SYSTEM GETS
@@ -102,12 +103,11 @@ MEMORY AND SPEED
 
 STATUS
 
-  This is the third release. Its decoder is the one of 45.1, which was
+  This is the fourth release. Its decoder is the one of 45.1, which was
   run in emulators on every system it is made for and, with dtprobe, on
-  three real machines. What is new is the installation: the drawer has
-  icons, and the Install icon starts the system's Installer. It was run
-  in emulators on AmigaOS 3.2.3, AmigaOS 4.1 and MorphOS 3.21. What was
-  tried and what was not is in docs/CHECKS.md, in the source.
+  three real machines. 45.3 brought the icons and the Installer; 45.4
+  adds the descriptor's own icon in DEVS:DataTypes. What was tried and
+  what was not is in docs/CHECKS.md, in the source.
 
 
 OTHER WEBP DATATYPES
@@ -146,7 +146,10 @@ SOURCE AND LICENCE
 
 HISTORY
 
-  45.3 (@DATE@)   Icons, and the Install icon starts the Installer;
+  45.4 (@DATE@)   The descriptor has its own icon in DEVS:DataTypes,
+                      as every descriptor of the system has. The
+                      decoder is the same.
+  45.3 (28.11.2026)   Icons, and the Install icon starts the Installer;
                       Install from a Shell does the same, and copies
                       the two files itself where there is no Installer.
                       The decoder is the same.
