@@ -541,6 +541,39 @@ the library left as it was). `Version` reads 45.3 (28-Nov-2026) and
 "Michele Dipace", and no log of this installation is in `SYS:`, where
 the Installer of MorphOS keeps the logs of other packages.
 
+## 45.4
+
+45.4 gives the descriptor its own icon on AmigaOS, after a user of
+AmigaOS 4 pointed out that it had none. In `DEVS:DataTypes` every
+descriptor of the system has one: thirteen descriptors and thirteen
+icons on the AmigaOS 4.1 installation CD, six and six on Workbench 3.1,
+all of them project icons whose default tool is `C:AddDataTypes`.
+MorphOS 3.21 has thirty descriptors in `MOSSYS:Devs/Datatypes` and no
+icon among them, so the MorphOS archive has none either.
+
+The three libraries differ from those of 45.3 in their two version
+strings and their revision number only (compared on 30 November 2026).
+The release archives were run the same day in emulators:
+
+- AmigaOS 3.2.3: `Execute Install` over the 45.1 library of the
+  release: 45.4 is installed, `DEVS:DataTypes/WebP.info` is there, and
+  the descriptor's icon shows in the DataTypes drawer of the Workbench
+  next to the others. With the Installer renamed for the test, `Install`
+  copies the icon too. `dtprobe` gives the seven checksums of the "true
+  colour" column.
+- MorphOS 3.21: started as Easy2Install starts it, over the 45.3 library
+  and descriptor of the release: 45.4 is installed, no icon is copied
+  and the last page names no icon; `dtprobe` gives the seven "true
+  colour" checksums.
+- AmigaOS 4.1 Final Edition Update 3, in Italian: `WBRun` on the Install
+  icon over 45.3: 45.4 is installed with its icon, which shows in the
+  DataTypes drawer of the Workbench; `dtprobe` gives the seven "true
+  colour" checksums.
+
+The library, the descriptor and the icon were deleted again on the two
+virtual machines, and the WinUAE disk has the 45.1 of the release again,
+without an icon.
+
 ## Not checked
 
 - The test pictures looked at by a person on the screen of a real
