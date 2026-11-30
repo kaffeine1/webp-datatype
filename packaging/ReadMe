@@ -151,7 +151,9 @@ HISTORY
 
   45.4 (@DATE@)   On AmigaOS the descriptor has its own icon in
                       DEVS:DataTypes, as every descriptor of the system
-                      has. The decoder is the same.
+                      has. The archives are named as Amigram's are:
+                      webpdt.lha, webpdt-OS4.lha and webpdt-MOS.lha.
+                      The decoder is the same.
   45.3 (28.11.2026)   Icons, and the Install icon starts the Installer;
                       Install from a Shell does the same, and copies
                       the two files itself where there is no Installer.

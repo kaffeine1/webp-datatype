@@ -7,9 +7,12 @@
 #
 #   scripts/package-release.sh [build directory] [output directory]
 #
-#   dist/webpdt.m68k-amigaos.lha   dist/webpdt.m68k-amigaos.readme
-#   dist/webpdt.ppc-morphos.lha    dist/webpdt.ppc-morphos.readme
-#   dist/webpdt.ppc-amigaos.lha    dist/webpdt.ppc-amigaos.readme
+#   dist/webpdt.lha       dist/webpdt.readme       AmigaOS 3
+#   dist/webpdt-OS4.lha   dist/webpdt-OS4.readme   AmigaOS 4
+#   dist/webpdt-MOS.lha   dist/webpdt-MOS.readme   MorphOS
+#
+# The names are those of Amigram's archives (Amigram.lha, Amigram-OS4.lha,
+# Amigram-MOS.lha); up to 45.3 they were webpdt.<Aminet architecture>.lha.
 #
 # Every archive holds one drawer, webpdt, and its icon. In the drawer: the
 # library and the descriptor where they go under SYS: and DEVS:, Install
@@ -62,10 +65,10 @@ if [ ! -f "$build/descriptor/WebP" ]; then
 fi
 
 # lane, Aminet architecture token, what `file` must say, the system in words,
-# the Architecture: and Requires: lines of the readme
-lanes='os3|m68k-amigaos|AmigaOS loadseg|AmigaOS 3.x on a 68020 or better|m68k-amigaos >= 3.0.0|68020 or better
-morphos|ppc-morphos|ELF 32-bit MSB|MorphOS 3|ppc-morphos >= 3.0.0|MorphOS 3
-os4|ppc-amigaos|ELF 32-bit MSB|AmigaOS 4.1|ppc-amigaos >= 4.1.0|AmigaOS 4.1'
+# the Architecture: and Requires: lines of the readme, the archive's name
+lanes='os3|m68k-amigaos|AmigaOS loadseg|AmigaOS 3.x on a 68020 or better|m68k-amigaos >= 3.0.0|68020 or better|webpdt
+morphos|ppc-morphos|ELF 32-bit MSB|MorphOS 3|ppc-morphos >= 3.0.0|MorphOS 3|webpdt-MOS
+os4|ppc-amigaos|ELF 32-bit MSB|AmigaOS 4.1|ppc-amigaos >= 4.1.0|AmigaOS 4.1|webpdt-OS4'
 
 fill() {
 	sed -e "s/@VERSION@/$full/g" -e "s/@DATE@/$date/g" \
@@ -73,7 +76,7 @@ fill() {
 		-e "s/@LANE@/$lane/g" "$1"
 }
 
-echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; do
+echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires file; do
 	lib="$build/$lane/webp.datatype"
 	probe="$build/$lane/dtprobe"
 	if [ ! -f "$lib" ] || [ ! -f "$probe" ]; then
@@ -130,7 +133,7 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 		exit 1
 	fi
 
-	archive="$out/$name.$arch.lha"
+	archive="$out/$file.lha"
 	rm -f "$archive"
 	(cd "$stage" && "$lha" aq "$archive" "$name" "$name.info")
 	"$lha" tq "$archive" > /dev/null
@@ -145,9 +148,9 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 		echo "Requires:     $requires"
 		echo
 		fill packaging/ReadMe
-	} > "$out/$name.$arch.readme"
+	} > "$out/$file.readme"
 
-	if awk 'length($0) > 78 { bad = 1 } END { exit !bad }' "$out/$name.$arch.readme"; then
+	if awk 'length($0) > 78 { bad = 1 } END { exit !bad }' "$out/$file.readme"; then
 		echo "$lane: a line of the readme is longer than 78 columns" >&2
 		exit 1
 	fi
@@ -157,4 +160,4 @@ echo "$lanes" | while IFS='|' read -r lane arch magic system archline requires; 
 done
 rmdir "$out/stage" 2>/dev/null || true
 
-ls "$out"/$name.*.lha > /dev/null 2>&1 || { echo "nothing was packaged" >&2; exit 1; }
+ls "$out"/$name*.lha > /dev/null 2>&1 || { echo "nothing was packaged" >&2; exit 1; }

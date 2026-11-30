@@ -78,9 +78,9 @@
                             "A datatype made for another system does not "
                             "open. Install it anyway?"))
                (help (cat "There is one archive for each system: "
-                          "webpdt.m68k-amigaos.lha for AmigaOS 3, "
-                          "webpdt.ppc-amigaos.lha for AmigaOS 4 and "
-                          "webpdt.ppc-morphos.lha for MorphOS. Say yes "
+                          "webpdt.lha for AmigaOS 3, webpdt-OS4.lha "
+                          "for AmigaOS 4 and webpdt-MOS.lha for "
+                          "MorphOS. Say yes "
                           "only if you are installing onto the disk of "
                           "another computer.\n\n"))
                (default 0)))
